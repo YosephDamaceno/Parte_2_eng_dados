@@ -1,19 +1,19 @@
 # Parte_2_eng_dados
 CRUD de usuário, curso, estudante e vínculo no MongoDB (mapeamento do banco `universidade`).
 
-## Como rodar
+# Como rodar
 
 ```
 python -m venv .venv
 .venv\Scripts\activate          (linux/mac: source .venv/bin/activate)
 pip install -r requirements.txt
-copie o .env.example para .env e coloque a URI do mongo
+Vá para .env e coloque a URI do mongo
 cd crud_mongo
 python setup_db.py              (só na primeira vez: cria coleções, validadores e índices)
 python main.py                  (menu do crud)
 ```
 
-## Arquivos
+# Arquivos
 
 | arquivo | o que faz |
 |---|---|
@@ -28,13 +28,13 @@ python main.py                  (menu do crud)
 | usuarios.py, cursos.py, estudantes.py, vinculos.py | o crud de cada um |
 | main.py | menu |
 
-## Como ficou o mapeamento (parte do crud)
+# Como ficou o mapeamento (parte do crud)
 
 - `usuarios`, `cursos` e `estudantes` são coleções.
 - `vinculo` fica dentro do estudante, na lista `vinculos`.
 - usuario -> estudante é ligado pelo `cpf`, vinculo -> curso pelo `idCurso`.
 
-## Restrições
+# Restrições
 
 - Chave e unique: índices únicos (setup_db.py).
 - Not null e domínio (enum, min/max): `$jsonSchema`.
